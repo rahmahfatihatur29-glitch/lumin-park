@@ -9,11 +9,12 @@
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:16px;border:1px solid #dcebe2;">
         <tr>
             <td style="padding:28px 30px;">
-                <p style="margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2f7d5b;">Luminpark</p>
+                <p style="margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2f7d5b;">PT Impian Jaya Bersama</p>
+                <p style="margin:0 0 10px;font-size:11px;font-weight:600;color:#4b5563;">Lumin Park</p>
                 <h1 style="margin:0 0 14px;font-size:20px;line-height:1.35;">Atur ulang kata sandi</h1>
                 <p style="margin:0 0 10px;font-size:14px;line-height:1.6;">Halo {{ $nama }},</p>
                 <p style="margin:0 0 18px;font-size:14px;line-height:1.6;">
-                    Kami menerima permintaan untuk mengatur ulang kata sandi akun Luminpark Anda.
+                    Kami menerima permintaan untuk mengatur ulang kata sandi akun PT Impian Jaya Bersama (Lumin Park) Anda.
                     Klik tombol di bawah ini untuk menentukan kata sandi baru. Tautan ini hanya berlaku
                     {{ $menitKedaluwarsa }} menit dan sekali pakai.
                 </p>
@@ -34,7 +35,7 @@
         </tr>
         <tr>
             <td style="padding:16px 30px;border-top:1px solid #e5e7eb;font-size:11px;color:#6b7280;">
-                Email sistem otomatis &mdash; tidak perlu dibalas. &copy; {{ date('Y') }} Perumahan Luminpark
+                Email sistem otomatis &mdash; tidak perlu dibalas. &copy; {{ date('Y') }} PT Impian Jaya Bersama &middot; Lumin Park
             </td>
         </tr>
     </table>

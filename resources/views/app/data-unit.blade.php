@@ -59,7 +59,7 @@
 
 @push('scripts')
 <script>
-  const ROLE_PENGELOLA = ['super_admin', 'admin_sales'];
+  const ROLE_PENGELOLA = ['super_admin', 'manager'];
 
   const UNIT_STATUS_LIST = [
     { value: 'available', label: 'Tersedia' },

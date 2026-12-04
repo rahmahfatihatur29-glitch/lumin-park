@@ -252,7 +252,7 @@
 
     const judul = document.querySelector('main h1');
     if (judul) judul.textContent = 'Detail Unit ' + row.unit_code;
-    document.title = 'Detail Unit ' + row.unit_code + ' · Lumin Park';
+    document.title = 'Detail Unit ' + row.unit_code + ' · PT Impian Jaya Bersama';
 
     const form = detailForm(row);
     const sidebar = detailSummary(row) + detailPhoto(row);
@@ -301,7 +301,7 @@
     detailRender(unit);
   }
 
-  LP.guard(['super_admin', 'admin_sales'], async () => {
+  LP.guard(['super_admin', 'manager'], async () => {
     if (!detailId) {
       LP.errorBox('unit-detail', 'Alamat halaman tidak menyertakan nomor id unit.');
       return;

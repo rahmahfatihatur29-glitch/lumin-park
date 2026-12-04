@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/svg+xml" href="/images/logo-mark.svg">
-    <title>@yield('title', 'Dashboard') &middot; Luminpark</title>
+    <title>@yield('title', 'Dashboard') &middot; PT Impian Jaya Bersama</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
@@ -208,10 +208,10 @@
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <a href="/dashboard" class="flex items-center gap-2">
-                <img src="/images/logo-mark.svg" alt="Logo Luminpark" class="h-9 w-9 shrink-0">
+                <img src="/images/logo-mark.svg" alt="Logo PT Impian Jaya Bersama" class="h-9 w-9 shrink-0">
                 <span class="leading-tight">
-                    <span class="block text-sm font-bold text-[#1b3225]">Luminpark</span>
-                    <span class="block text-[11px] text-[#6b7c70]">Sistem Manajemen Perumahan</span>
+                    <span class="block text-sm font-bold text-[#1b3225]">PT Impian Jaya Bersama</span>
+                    <span class="block text-[11px] text-[#6b7c70]">Lumin Park</span>
                 </span>
             </a>
 

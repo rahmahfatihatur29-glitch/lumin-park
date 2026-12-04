@@ -2,7 +2,7 @@
 
 @section('title', 'Detail Sales')
 @section('page_title', 'Detail Data Sales')
-@section('page_desc', 'Data diri sales, status akun login, capaian kinerja, riwayat pemesanan, serta reset kata sandi.')
+@section('page_desc', 'Data diri sales, status akun login, capaian kinerja, serta riwayat pemesanan.')
 
 @section('page_actions')
     <a href="/data-sales" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50">
@@ -17,7 +17,7 @@
 
 @push('scripts')
 <script>
-  const ROLE_PENGELOLA = ['super_admin', 'admin_sales'];
+  const ROLE_PENGELOLA = ['super_admin', 'manager'];
   const SALES_STATUS_LIST = [
     { value: 'aktif', label: 'Aktif' },
     { value: 'nonaktif', label: 'Nonaktif' },
@@ -27,6 +27,10 @@
   const detailId = (location.pathname.split('/').filter(Boolean).pop() || '').replace(/[^0-9]/g, '');
 
   let detailSales = null;
+
+  function bolehUbah() {
+    return false;
+  }
 
   function profil() {
     return detailSales && (detailSales.sales_profile || detailSales.salesProfile) ? (detailSales.sales_profile || detailSales.salesProfile) : null;
@@ -48,23 +52,24 @@
   }
 
   function controlClass() {
-    return 'w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10';
+    return 'w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 disabled:bg-zinc-100 disabled:text-zinc-500';
   }
 
   function fieldHtml(name, label, value, meta) {
     const opsi = meta.type || 'text';
+    const mati = bolehUbah() ? '' : ' disabled';
     let kontrol;
 
     if (opsi === 'select') {
-      kontrol = '<select id="ds-' + name + '" class="' + controlClass() + '">'
+      kontrol = '<select id="ds-' + name + '" class="' + controlClass() + '"' + mati + '>'
         + meta.options.map((item) => '<option value="' + LP.esc(item.value) + '"'
           + (String(item.value) === String(value ?? '') ? ' selected' : '') + '>' + LP.esc(item.label) + '</option>').join('')
         + '</select>';
     } else if (opsi === 'textarea') {
-      kontrol = '<textarea id="ds-' + name + '" rows="' + (meta.rows || 2) + '" class="' + controlClass() + '">' + LP.esc(value ?? '') + '</textarea>';
+      kontrol = '<textarea id="ds-' + name + '" rows="' + (meta.rows || 2) + '" class="' + controlClass() + '"' + mati + '>' + LP.esc(value ?? '') + '</textarea>';
     } else {
       kontrol = '<input id="ds-' + name + '" type="' + opsi + '" class="' + controlClass() + '" value="' + LP.esc(value ?? '') + '"'
-        + (meta.min !== undefined ? ' min="' + meta.min + '"' : '') + '>';
+        + (meta.min !== undefined ? ' min="' + meta.min + '"' : '') + mati + '>';
     }
 
     return '<label class="block ' + (meta.col === 2 ? 'sm:col-span-2' : '') + '">'
@@ -114,33 +119,28 @@
       + '<div class="mt-3 flex items-start gap-4">'
       + gambar
       + '<div class="min-w-0">'
-      + '<label class="block">'
-      + '<span class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-zinc-500">Ganti Foto</span>'
-      + '<input id="ds-avatar" type="file" accept="image/jpeg,image/png"'
-      + ' class="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-700 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-100 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-zinc-700">'
-      + '<span class="mt-1 block text-xs text-zinc-500">Format JPG, JPEG, atau PNG. Ukuran maksimal 2 MB.</span>'
-      + '</label>'
-      + '<p class="mt-2 text-xs text-zinc-500">Foto yang disimpan di sini langsung tampil pada kartu narahubung sales di halaman publik, termasuk halaman Kontak dan detail unit.</p>'
+      + '<p class="text-xs text-zinc-600">Mode lihat saja. Perubahan foto profil sales hanya dapat dilakukan oleh pemilik akun melalui menu Profil Saya.</p>'
       + '</div></div></section>';
   }
 
   function detailForm(row) {
     const p = profil() || {};
+    const locked = !bolehUbah();
 
     return '<section class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">'
       + '<div class="flex flex-wrap items-center justify-between gap-3">'
-      + '<div><h2 class="text-base font-semibold text-zinc-900">Ubah Data Sales</h2>'
-      + '<p class="mt-1 text-sm text-zinc-500">Email login tidak diubah dari halaman ini. Gunakan Reset Kata Sandi untuk mengganti sandi.</p></div>'
-      + '<button id="ds-save" type="button" class="rounded-xl bg-zinc-900 px-5 py-2 text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-60">Simpan Perubahan</button>'
+      + '<div><h2 class="text-base font-semibold text-zinc-900">' + (locked ? 'Data Sales' : 'Ubah Data Sales') + '</h2>'
+      + '<p class="mt-1 text-sm text-zinc-500">' + (locked ? 'Seluruh isian hanya dapat dibaca dan tidak dapat diubah dari akun Anda.' : 'Email login tidak diubah dari halaman ini. Gunakan Reset Kata Sandi untuk mengganti sandi.') + '</p></div>'
+      + (locked ? '' : '<button id="ds-save" type="button" class="rounded-xl bg-zinc-900 px-5 py-2 text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-60">Simpan Perubahan</button>')
       + '</div>'
       + '<div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">'
       + fieldHtml('name', 'Nama Lengkap', row.name, { type: 'text' })
       + fieldHtml('sales_code', 'Kode Sales', p.sales_code || '', { type: 'text', hint: 'Kode unik maksimal 30 karakter.' })
       + fieldHtml('phone', 'Nomor Telepon', row.phone || '', { type: 'text' })
       + fieldHtml('whatsapp_number', 'Nomor WhatsApp', p.whatsapp_number || '', { type: 'text' })
-      + fieldHtml('birth_date', 'Tanggal Lahir', p.birth_date ? LP.isoDate(p.birth_date) : '', { type: 'date', hint: 'Dipakai saat kata sandi dikembalikan ke tanggal lahir.' })
+      + fieldHtml('birth_date', 'Tanggal Lahir', p.birth_date ? LP.isoDate(p.birth_date) : '', { type: 'date' })
       + fieldHtml('join_date', 'Tanggal Bergabung', p.join_date ? LP.isoDate(p.join_date) : '', { type: 'date' })
-      + fieldHtml('status', 'Status Sales', p.status || 'aktif', { type: 'select', options: SALES_STATUS_LIST, hint: 'Status kepegawaian, berbeda dengan status akun login.' })
+      + fieldHtml('status', 'Status Sales', p.status || 'aktif', { type: 'select', options: SALES_STATUS_LIST })
       + fieldHtml('address', 'Alamat', row.address || '', { type: 'textarea', rows: 2, col: 2 })
       + '</div></section>';
   }
@@ -149,17 +149,9 @@
     const nonaktif = row.status !== 'aktif';
 
     return '<section class="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">'
-      + '<h2 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Akses Akun</h2>'
-      + '<p class="mt-2 text-sm text-zinc-600">Menonaktifkan akun membuat sales ini tidak dapat login, tetapi riwayat booking dan konsumennya tetap tersimpan.</p>'
-      + '<div class="mt-4 grid gap-2">'
-      + '<button id="ds-toggle" type="button" class="rounded-xl px-4 py-2.5 text-sm font-semibold '
-      + (nonaktif
-        ? 'bg-emerald-600 text-white hover:bg-emerald-500'
-        : 'border border-amber-300 bg-white text-amber-800 hover:bg-amber-50') + '">'
-      + (nonaktif ? 'Aktifkan Akun Login' : 'Nonaktifkan Akun Login') + '</button>'
-      + '<button id="ds-password" type="button" class="rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50">Reset Kata Sandi</button>'
-      + '</div>'
-      + '<p class="mt-3 text-xs text-zinc-500">Reset kata sandi mencabut seluruh sesi login sales ini. Bila dikembalikan ke tanggal lahir, format sandinya yyyymmdd dan wajib diganti saat login berikutnya dengan minimal 8 karakter serta huruf besar, huruf kecil, dan angka.</p>'
+      + '<h2 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Status Akun Login</h2>'
+      + '<p class="mt-2 text-sm text-zinc-600">Akun login sales ini berstatus <span class="font-semibold">' + (nonaktif ? 'nonaktif' : 'aktif') + '</span>.</p>'
+      + '<p class="mt-2 text-xs text-zinc-500">Mode lihat saja: pengelolaan akun dan reset kata sandi dinonaktifkan.</p>'
       + '</section>';
   }
 
@@ -394,7 +386,7 @@
 
     const judul = document.querySelector('main h1');
     if (judul) judul.textContent = 'Detail Sales — ' + row.name;
-    document.title = 'Detail Sales ' + row.name + ' · Lumin Park';
+    document.title = 'Detail Sales ' + row.name + ' · PT Impian Jaya Bersama';
 
     document.getElementById('sales-detail').innerHTML =
       '<div class="grid gap-4 lg:grid-cols-3">'
@@ -404,21 +396,29 @@
 
     detailRenderBookings();
 
-    document.getElementById('ds-save').addEventListener('click', (event) => {
-      LP.withBusy(event.currentTarget, async () => {
-        try {
-          await detailSave();
-        } catch (error) {
-          if (error && error.errors) detailShowErrors(error.errors);
-          LP.toast(error.message || 'Data sales gagal disimpan.', 'error');
-        }
+    const simpan = document.getElementById('ds-save');
+    if (simpan) {
+      simpan.addEventListener('click', (event) => {
+        LP.withBusy(event.currentTarget, async () => {
+          try {
+            await detailSave();
+          } catch (error) {
+            if (error && error.errors) detailShowErrors(error.errors);
+            LP.toast(error.message || 'Data sales gagal disimpan.', 'error');
+          }
+        });
       });
-    });
+    }
 
-    document.getElementById('ds-toggle').addEventListener('click', (event) => {
-      LP.withBusy(event.currentTarget, detailToggle);
-    });
-    document.getElementById('ds-password').addEventListener('click', detailOpenPassword);
+    const toggle = document.getElementById('ds-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', (event) => {
+        LP.withBusy(event.currentTarget, detailToggle);
+      });
+    }
+    const pwd = document.getElementById('ds-password');
+    if (pwd) pwd.addEventListener('click', detailOpenPassword);
+
     document.getElementById('ds-perf-muat').addEventListener('click', (event) => {
       LP.withBusy(event.currentTarget, detailLoadPerformance);
     });

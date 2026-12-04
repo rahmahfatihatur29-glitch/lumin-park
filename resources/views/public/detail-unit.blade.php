@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Detail Unit · Perumahan Lumin Park')
+@section('title', 'Detail Unit · PT Impian Jaya Bersama · Lumin Park')
 
 @section('content')
 <main class="mx-auto max-w-5xl px-4 py-8">

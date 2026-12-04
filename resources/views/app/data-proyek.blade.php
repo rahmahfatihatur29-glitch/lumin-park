@@ -2,7 +2,7 @@
 
 @section('title', 'Data Proyek')
 @section('page_title', 'Pengelolaan Proyek')
-@section('page_desc', 'Proyek mengelompokkan unit di dalam satu perumahan. Super Admin mengubah, mengarsipkan, dan menghapus proyek; Monitoring Manajemen hanya melihat.')
+@section('page_desc', 'Proyek mengelompokkan unit di dalam satu perumahan. Super Admin mengubah, mengarsipkan, dan menghapus proyek; Manajer hanya melihat.')
 
 @section('page_actions')
     <button id="proyek-add" type="button" class="hidden inline-flex items-center gap-2 rounded-xl bg-[#1b3225] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#12241a] transition-all">
@@ -266,7 +266,7 @@
   proyekStatusFilter.addEventListener('change', proyekRender);
   document.getElementById('proyek-add').addEventListener('click', () => proyekOpenForm(null));
 
-  LP.guard(['super_admin', 'admin_sales'], (user) => {
+  LP.guard(['super_admin', 'manager'], (user) => {
     if (user.role === 'super_admin') document.getElementById('proyek-add').classList.remove('hidden');
     proyekLoad();
   });

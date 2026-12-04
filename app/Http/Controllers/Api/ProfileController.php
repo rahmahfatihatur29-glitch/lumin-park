@@ -44,7 +44,7 @@ class ProfileController extends Controller
 
     /**
      * Pembaruan mandiri: nama, kontak, alamat, dan foto profil. Role, status,
-     * dan email tetap menjadi kewenangan Super Admin/Monitoring Manajemen.
+     * dan email tetap menjadi kewenangan Super Admin.
      */
     public function update(Request $request)
     {

@@ -17,7 +17,7 @@
 
 @push('scripts')
 <script>
-  const ROLE_INTERNAL = ['super_admin', 'admin_sales', 'sales'];
+  const ROLE_INTERNAL = ['super_admin', 'manager', 'sales'];
   const LEAD_STATUS_LIST = [
     { value: 'cold', label: 'Cold' },
     { value: 'warm', label: 'Warm' },
@@ -361,7 +361,7 @@
 
     const judul = document.querySelector('main h1');
     if (judul) judul.textContent = 'Detail Konsumen — ' + lead.name;
-    document.title = 'Detail ' + lead.name + ' · Lumin Park';
+    document.title = 'Detail ' + lead.name + ' · PT Impian Jaya Bersama';
 
     document.getElementById('lead-detail').innerHTML =
       '<div class="grid gap-4 lg:grid-cols-3">'

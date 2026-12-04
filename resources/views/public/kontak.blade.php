@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Kontak · Perumahan Lumin Park')
+@section('title', 'Kontak · PT Impian Jaya Bersama · Lumin Park')
 
 @section('content')
 <section class="border-b border-zinc-100 bg-brand-50">
@@ -18,8 +18,9 @@
         <h2 class="text-xl font-bold text-zinc-900">Informasi Pemasaran</h2>
         <dl class="mt-6 space-y-4 text-sm">
             <div>
-                <dt class="font-semibold text-zinc-500">Nama Perumahan</dt>
-                <dd class="text-zinc-800" data-setting="estate_name">Perumahan Lumin Park</dd>
+                <dt class="font-semibold text-zinc-500">Nama Perusahaan / Perumahan</dt>
+                <dd class="text-zinc-800" data-setting="estate_name">PT Impian Jaya Bersama</dd>
+                <dd class="text-xs text-zinc-500">Lumin Park</dd>
             </div>
             <div>
                 <dt class="font-semibold text-zinc-500">Alamat</dt>

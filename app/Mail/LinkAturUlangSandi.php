@@ -26,7 +26,7 @@ class LinkAturUlangSandi extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Tautan Atur Ulang Kata Sandi Luminpark',
+            subject: 'Tautan Atur Ulang Kata Sandi - PT Impian Jaya Bersama (Lumin Park)',
         );
     }
 

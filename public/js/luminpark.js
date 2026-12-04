@@ -221,7 +221,7 @@ window.LP = (() => {
   /* ---------- vocabulary ---------- */
 
   const ROLE_LABEL = {
-    super_admin: 'Super Admin', admin_sales: 'Monitoring Manajemen', sales: 'Sales', consumer: 'Konsumen',
+    super_admin: 'Super Admin', manager: 'Manajer', sales: 'Sales', consumer: 'Konsumen',
   };
 
   const STATUS = {
@@ -559,7 +559,8 @@ window.LP = (() => {
 
     blokCetak('lp-print-kop', `
       <div class="mb-4 border-b-2 border-zinc-800 pb-3">
-        <p class="text-base font-bold uppercase tracking-wide text-zinc-900">${esc(identitas.estate_name || 'Luminpark')}</p>
+        <p class="text-base font-bold uppercase tracking-wide text-zinc-900">${esc(identitas.estate_name || 'PT Impian Jaya Bersama')}</p>
+        <p class="text-xs font-medium text-zinc-700">Lumin Park</p>
         ${identitas.estate_address ? `<p class="text-[11px] text-zinc-700">${esc(identitas.estate_address)}</p>` : ''}
         <p class="text-[11px] text-zinc-700">${esc([identitas.estate_phone, identitas.estate_email].filter(Boolean).join('  ·  '))}</p>
       </div>
@@ -590,7 +591,7 @@ window.LP = (() => {
             </tr>
           </tbody>
         </table>
-        <p class="mt-6 text-[11px] text-zinc-700">${esc(identitas.estate_name || 'Luminpark')}, ${esc(date(Date.now()))}. Tanda tangan digital dapat ditempelkan pada kolom di atas sebelum dokumen diedarkan.</p>
+        <p class="mt-6 text-[11px] text-zinc-700">${esc(identitas.estate_name || 'PT Impian Jaya Bersama')} (Lumin Park), ${esc(date(Date.now()))}. Tanda tangan digital dapat ditempelkan pada kolom di atas sebelum dokumen diedarkan.</p>
       </div>`);
 
     window.print();
@@ -611,19 +612,19 @@ window.LP = (() => {
   /* ---------- shell internal ---------- */
 
   const NAV = [
-    { href: '/dashboard', label: 'Dashboard', icon: 'M3 12l9-8 9 8M5 10v10h14V10', roles: ['super_admin', 'admin_sales', 'sales'] },
-    { href: '/data-unit', label: 'Data Unit Perumahan', icon: 'M4 20h16M6 20V8l6-4 6 4v12M9 20v-6h6v6', roles: ['super_admin', 'admin_sales'] },
-    { href: '/data-proyek', label: 'Data Proyek', icon: 'M4 20h16M6 20v-7h5v7M13 20v-11h5v11', roles: ['super_admin', 'admin_sales'] },
-    { href: '/data-sales', label: 'Data Sales', icon: 'M16 11a4 4 0 10-8 0M4 20a8 8 0 0116 0', roles: ['super_admin', 'admin_sales'] },
-    { href: '/data-konsumen', label: 'Data Konsumen', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0', roles: ['super_admin', 'admin_sales'] },
+    { href: '/dashboard', label: 'Dashboard', icon: 'M3 12l9-8 9 8M5 10v10h14V10', roles: ['super_admin', 'manager', 'sales'] },
+    { href: '/data-unit', label: 'Data Unit Perumahan', icon: 'M4 20h16M6 20V8l6-4 6 4v12M9 20v-6h6v6', roles: ['super_admin', 'manager'] },
+    { href: '/data-proyek', label: 'Data Proyek', icon: 'M4 20h16M6 20v-7h5v7M13 20v-11h5v11', roles: ['super_admin', 'manager'] },
+    { href: '/data-sales', label: 'Data Sales', icon: 'M16 11a4 4 0 10-8 0M4 20a8 8 0 0116 0', roles: ['super_admin', 'manager'] },
+    { href: '/data-konsumen', label: 'Data Konsumen', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0', roles: ['super_admin', 'manager'] },
     // Revisi 7: bagi sales, konsumen (sudah memesan) dipisah dari database prospek.
     { href: '/data-konsumen?kategori=konsumen', label: 'Konsumen', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0', roles: ['sales'] },
     { href: '/data-konsumen?kategori=prospek', label: 'Database Konsumen', icon: 'M5 13a7 7 0 0114 0M12 3v4M4 20h16', roles: ['sales'] },
-    { href: '/booking', label: 'Booking Unit', icon: 'M8 3v4M16 3v4M3 9h18M5 5h14v16H5z', roles: ['super_admin', 'admin_sales', 'sales'] },
-    { href: '/pembayaran', label: 'Data Pembayaran', icon: 'M3 10h18M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z', roles: ['super_admin', 'admin_sales', 'sales'] },
-    { href: '/laporan', label: 'Laporan', icon: 'M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm2 6h6M9 13h6M9 17h4', roles: ['super_admin', 'admin_sales'] },
+    { href: '/booking', label: 'Booking Unit', icon: 'M8 3v4M16 3v4M3 9h18M5 5h14v16H5z', roles: ['super_admin', 'manager', 'sales'] },
+    { href: '/pembayaran', label: 'Data Pembayaran', icon: 'M3 10h18M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z', roles: ['super_admin', 'manager', 'sales'] },
+    { href: '/laporan', label: 'Laporan', icon: 'M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zm2 6h6M9 13h6M9 17h4', roles: ['super_admin', 'manager'] },
     { href: '/laporan-sales', label: 'Laporan Sales', icon: 'M9 17V7l4 5 4-5v10M5 21h14V3H5z', roles: ['sales'] },
-    // Revisi 30: Log Aktivitas tidak lagi dibuka Monitoring Manajemen, melainkan Super Admin.
+    // Log Aktivitas hanya milik Super Admin; Manajer tidak memiliki menu log.
     { href: '/log-aktivitas', label: 'Log Aktivitas', icon: 'M4 6h16M4 12h16M4 18h10', roles: ['super_admin'] },
   ];
 

@@ -153,6 +153,6 @@
     LP.withBusy(event.currentTarget, load);
   });
 
-  LP.guard(['super_admin', 'admin_sales', 'sales'], load);
+  LP.guard(['super_admin', 'manager', 'sales'], load);
 </script>
 @endpush

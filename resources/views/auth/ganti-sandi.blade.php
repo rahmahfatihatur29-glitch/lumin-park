@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ganti Kata Sandi Awal &middot; Luminpark</title>
+    <title>Ganti Kata Sandi Awal &middot; PT Impian Jaya Bersama</title>
     <link rel="icon" type="image/svg+xml" href="/images/logo-mark.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>

@@ -10,7 +10,7 @@ class SettingSeeder extends Seeder
     public function run(): void
     {
         $defaults = [
-            'estate_name'           => ['Perumahan Lumin Park', 'identitas'],
+            'estate_name'           => ['PT Impian Jaya Bersama', 'identitas'],
             'estate_address'        => [
                 'Jalan Lubuk Minturun, Kelurahan Koto Panjang Ikua Koto, Kecamatan Koto Tangah, '
                 . 'Kota Padang, Sumatera Barat',

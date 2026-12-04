@@ -2,7 +2,7 @@
 
 @section('title', 'Data Pembayaran')
 @section('page_title', 'Data Pembayaran')
-@section('page_desc', 'Catat pembayaran konsumen, pantau bukti transfer, dan verifikasi pembayaran untuk mengubah status pelunasan booking.')
+@section('page_desc', 'Pantau catatan pembayaran konsumen, bukti transfer, dan status pelunasan booking.')
 
 @section('page_actions')
     <a href="/booking" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all shadow-sm">Data Booking</a>
@@ -47,15 +47,14 @@
     <div id="payment-table"></div>
 
     <p id="payment-note" class="mt-4 text-xs text-slate-500">
-        Verifikasi dan penolakan bukti transfer hanya dapat dilakukan Super Admin atau Super Admin.
-        Setiap pembayaran yang belum terverifikasi tidak mengubah sisa pembayaran booking.
+        Super Admin dan Manajer hanya dapat melihat catatan pembayaran. Setiap pembayaran yang belum terverifikasi tidak mengubah sisa pembayaran booking.
     </p>
 @endsection
 
 @push('scripts')
 <script>
-  const ROLE_INTERNAL = ['super_admin', 'admin_sales', 'sales'];
-  const ROLE_VERIFIKATOR = ['super_admin'];
+  const ROLE_INTERNAL = ['super_admin', 'manager', 'sales'];
+  const ROLE_VERIFIKATOR = [];
 
   const PAYMENT_TYPES = [
     { value: 'KPR', label: 'KPR' },
@@ -181,7 +180,7 @@
 
     const items = [
       { label: 'Total Pembayaran', value: LP.number(paymentAll.length), bg: 'linear-gradient(135deg, #ffffff 0%, #fafafa 100%)', border: '#e2e8f0' },
-      { label: 'Menunggu Verifikasi', value: LP.number(menunggu.length), hint: 'Perlu tindakan super admin', bg: 'linear-gradient(135deg, #fefce8 0%, #fef9c3 100%)', border: '#fde047' },
+      { label: 'Menunggu Verifikasi', value: LP.number(menunggu.length), hint: 'Belum terverifikasi', bg: 'linear-gradient(135deg, #fefce8 0%, #fef9c3 100%)', border: '#fde047' },
       { label: 'Dana Terverifikasi', value: LP.shortMoney(totalTerverifikasi), hint: terverifikasi.length + ' pembayaran', bg: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)', border: '#bbf7d0' },
       { label: 'Ditolak', value: LP.number(ditolak), hint: 'Bukti transfer perlu diunggah ulang', bg: 'linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%)', border: '#fecaca' },
     ];
@@ -282,7 +281,7 @@
       { name: 'payment_date', label: 'Tanggal Pembayaran', type: 'date', required: true },
       { name: 'bank_name', label: 'Nama Bank', type: 'text', placeholder: 'Bank Central Asia' },
       { name: 'account_number', label: 'Nomor Rekening', type: 'text', placeholder: '8890122345' },
-      { name: 'account_holder', label: 'Atas Nama Rekening', type: 'text', placeholder: 'PT Lumin Park Properti' },
+      { name: 'account_holder', label: 'Atas Nama Rekening', type: 'text', placeholder: 'PT Impian Jaya Bersama' },
       { name: 'transfer_receipt', label: 'Bukti Transfer', type: 'file', accept: 'image/*,application/pdf', col: 2, hint: 'JPG/PNG/PDF maks 2MB' },
       { name: 'notes', label: 'Catatan Pembayaran', type: 'textarea', rows: 3, col: 2, placeholder: 'Contoh: transfer angsuran ke-2 melalui mobile banking.' },
     ];
@@ -345,7 +344,7 @@
           + (booking.addition_description ? ' (' + LP.esc(booking.addition_description) + ')' : '')
           + ' berada di luar harga unit — sisa ' + LP.esc(LP.money(paymentSisaTambahan(booking))) + ' yang masih dapat dibayar dengan kategori Biaya Tambahan.</p>'
         : '')
-      + '<p class="mt-3 text-xs text-slate-500">Status booking: ' + LP.esc(booking.status) + '. Nominal akan tercatat menunggu verifikasi super admin.</p>';
+      + '<p class="mt-3 text-xs text-slate-500">Status booking: ' + LP.esc(booking.status) + '. Nominal akan tercatat menunggu verifikasi.</p>';
   }
 
   async function paymentCreate(values, context) {
@@ -379,7 +378,7 @@
 
     const modal = LP.formModal({
       title: 'Catat Pembayaran Baru',
-      description: 'Unggah bukti transfer agar pembayaran dapat diverifikasi super admin.',
+      description: 'Unggah bukti transfer untuk melengkapi catatan pembayaran.',
       fields: paymentCreateFields(),
       values: { payment_date: LP.today(), payment_type: 'cash bertahap', payment_category: 'dp', payment_method: 'transfer bank' },
       submitLabel: 'Simpan Pembayaran',
@@ -529,7 +528,7 @@
       LP.toast('Daftar booking gagal dimuat: ' + error.message, 'error');
     }
 
-    if (LP.can(['super_admin', 'sales'])) {
+    if (LP.can(['sales'])) {
       document.getElementById('btn-bayar').addEventListener('click', paymentOpenCreate);
     } else {
       document.getElementById('btn-bayar').classList.add('hidden');

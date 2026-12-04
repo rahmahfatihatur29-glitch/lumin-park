@@ -223,24 +223,24 @@
 
   async function load(user) {
     dashUser = user;
-    const isAdmin = user.role === 'admin_sales';
+    const isManager = user.role === 'manager';
     const params = new URLSearchParams();
     if (dashProyek) params.set('cluster_id', dashProyek);
-    if (isAdmin) {
+    if (isManager) {
       params.set('start_date', document.getElementById('dash-start').value || firstOfMonth());
       params.set('end_date', document.getElementById('dash-end').value || LP.today());
     }
 
     const endpoint = user.role === 'sales'
       ? '/dashboard/sales'
-      : (isAdmin ? '/dashboard/admin-sales' : '/dashboard/super-admin') + '?' + params.toString();
+      : (isManager ? '/dashboard/manager' : '/dashboard/super-admin') + '?' + params.toString();
 
     LP.loading('dash-stats', user.role === 'sales'
       ? 'Memuat ringkasan dashboard...'
       : 'Memuat rincian angka setiap proyek...');
     LP.loading('dash-chart', 'Memuat grafik penjualan...');
     LP.loading('dash-bookings', 'Memuat booking terbaru...');
-    if (isAdmin) LP.loading('dash-persales');
+    if (isManager) LP.loading('dash-persales');
 
     try {
       const data = await LP.fetchJson(endpoint);
@@ -253,7 +253,7 @@
         pillList('dash-booking-status', data.bookings_by_status || {}, BOOKING_ORDER);
       } else {
         renderProyek(data);
-        if (isAdmin) {
+        if (isManager) {
           document.getElementById('dash-period').classList.remove('hidden');
           renderPersales(data.per_sales);
         }
@@ -271,7 +271,7 @@
       LP.errorBox('dash-stats', error.message || 'Gagal memuat dashboard.');
       LP.errorBox('dash-chart', 'Grafik tidak dapat dimuat.');
       LP.errorBox('dash-bookings', 'Daftar booking terbaru tidak dapat dimuat.');
-      if (isAdmin) LP.errorBox('dash-persales', 'Rekapitulasi per sales tidak dapat dimuat.');
+      if (isManager) LP.errorBox('dash-persales', 'Rekapitulasi per sales tidak dapat dimuat.');
       LP.toast(error.message || 'Gagal memuat dashboard.', 'error');
     }
   }
@@ -290,7 +290,7 @@
 
   document.getElementById('dash-period-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    LP.guard(['super_admin', 'admin_sales', 'sales'], load);
+    LP.guard(['super_admin', 'manager', 'sales'], load);
   });
 
   document.getElementById('dash-proyek').addEventListener('change', (event) => {
@@ -299,12 +299,12 @@
   });
 
   document.getElementById('dash-refresh').addEventListener('click', (event) => {
-    LP.withBusy(event.currentTarget, () => LP.guard(['super_admin', 'admin_sales', 'sales'], load));
+    LP.withBusy(event.currentTarget, () => LP.guard(['super_admin', 'manager', 'sales'], load));
   });
 
   document.getElementById('dash-start').value = firstOfMonth();
   document.getElementById('dash-end').value = LP.today();
 
-  LP.guard(['super_admin', 'admin_sales', 'sales'], load);
+  LP.guard(['super_admin', 'manager', 'sales'], load);
 </script>
 @endpush

@@ -157,7 +157,7 @@ class DemoFlowSeeder extends Seeder
                     'payment_method'      => Payment::METHOD_TRANSFER,
                     'bank_name'           => 'Bank Central Asia',
                     'account_number'      => '8890122345',
-                    'account_holder'      => 'PT Lumin Park Properti',
+                    'account_holder'      => 'PT Impian Jaya Bersama',
                     'verification_status' => Payment::VERIFY_VERIFIED,
                     'verified_by'         => $superAdmin?->id,
                     'verified_at'         => now()->subDays($p['days'] - 1),

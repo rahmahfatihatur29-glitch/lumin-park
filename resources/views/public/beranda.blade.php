@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Beranda · Perumahan Lumin Park')
+@section('title', 'Beranda · PT Impian Jaya Bersama · Lumin Park')
 
 @section('content')
 <section class="relative overflow-hidden bg-brand-900 text-white">
@@ -8,7 +8,7 @@
     <div class="relative mx-auto max-w-6xl px-4 py-16 sm:py-24">
         <p id="hero-eyebrow" class="text-sm font-semibold uppercase tracking-widest text-brand-100/80">Hunian Minimalis, Asri, dan Islami</p>
         <h1 class="mt-3 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">
-            <span id="hero-title" data-setting="estate_name">Perumahan Lumin Park</span>
+            <span id="hero-title" data-setting="estate_name">PT Impian Jaya Bersama</span>
         </h1>
         <p id="hero-tagline" class="mt-4 max-w-2xl text-base leading-relaxed text-brand-100/90">
             Jelajahi unit rumah yang tersedia, bandingkan skema pembayaran, dan hubungi tim sales kami tanpa perlu membuat akun.

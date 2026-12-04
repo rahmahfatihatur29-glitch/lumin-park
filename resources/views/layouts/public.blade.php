@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Perumahan Luminpark')</title>
-    <meta name="description" content="Sistem informasi dan manajemen penjualan unit perumahan Luminpark.">
+    <title>@yield('title', 'PT Impian Jaya Bersama · Lumin Park')</title>
+    <meta name="description" content="Sistem informasi dan manajemen penjualan unit perumahan PT Impian Jaya Bersama - Lumin Park.">
     <link rel="icon" type="image/svg+xml" href="/images/logo-mark.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -23,8 +23,11 @@
 <header class="sticky top-0 z-40 border-b border-zinc-100 bg-white/90 backdrop-blur">
     <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
         <a href="/" class="flex items-center gap-2">
-            <img src="/images/logo-mark.svg" alt="Logo Luminpark" class="h-10 w-10 shrink-0">
-            <span class="text-sm font-bold sm:text-base" data-setting="estate_name">Perumahan Luminpark</span>
+            <img src="/images/logo-mark.svg" alt="Logo PT Impian Jaya Bersama" class="h-10 w-10 shrink-0">
+            <span class="leading-tight">
+                <span class="block text-sm font-bold sm:text-base" data-setting="estate_name">PT Impian Jaya Bersama</span>
+                <span class="block text-[11px] font-medium text-zinc-500">Lumin Park</span>
+            </span>
         </a>
 
         <nav class="ml-auto hidden items-center gap-1 text-sm font-medium text-zinc-600 md:flex">
@@ -36,6 +39,13 @@
         </nav>
 
         <div class="ml-auto flex items-center gap-2 md:ml-0">
+            <a href="/login" title="Khusus Login Pegawai"
+               class="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-900 sm:text-sm">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+                </svg>
+                <span>Login Pegawai</span>
+            </a>
             <button id="lp-public-menu" class="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 md:hidden" aria-label="Buka menu">
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
@@ -47,6 +57,7 @@
         <a href="/skema-pembayaran" class="block rounded-lg px-3 py-2 hover:bg-brand-50">Skema Pembayaran</a>
         <a href="/tentang" class="block rounded-lg px-3 py-2 hover:bg-brand-50">Tentang Kami</a>
         <a href="/kontak" class="block rounded-lg px-3 py-2 hover:bg-brand-50">Kontak</a>
+        <a href="/login" class="mt-1 block rounded-lg bg-brand-600 px-3 py-2 font-semibold text-white hover:bg-brand-900">Login Pegawai</a>
     </div>
 </header>
 
@@ -56,8 +67,11 @@
     <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
             <div class="flex items-center gap-2">
-                <img src="/images/logo-mark.svg" alt="Logo Luminpark" class="h-10 w-10 shrink-0">
-                <span class="text-base font-bold text-white" data-setting="estate_name">Perumahan Luminpark</span>
+                <img src="/images/logo-mark.svg" alt="Logo PT Impian Jaya Bersama" class="h-10 w-10 shrink-0">
+                <span class="leading-tight">
+                    <span class="block text-base font-bold text-white" data-setting="estate_name">PT Impian Jaya Bersama</span>
+                    <span class="block text-xs text-brand-100/80">Lumin Park</span>
+                </span>
             </div>
             <p class="mt-3 text-sm leading-relaxed text-brand-100/80" data-setting="about_text">Hunian minimalis, asri, dan islami.</p>
         </div>
@@ -85,7 +99,7 @@
         </div>
     </div>
     <div class="border-t border-white/10 py-5 text-center text-xs text-brand-100/70">
-        &copy; {{ date('Y') }} <span data-setting="estate_name">Perumahan Luminpark</span>. <span data-setting="public_footer_note">Seluruh hak cipta dilindungi.</span>
+        &copy; {{ date('Y') }} <span data-setting="estate_name">PT Impian Jaya Bersama</span> &middot; Lumin Park. <span data-setting="public_footer_note">Seluruh hak cipta dilindungi.</span>
     </div>
 </footer>
 

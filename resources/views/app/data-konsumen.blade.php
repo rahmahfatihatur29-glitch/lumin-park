@@ -52,13 +52,13 @@
     <div id="lead-table"></div>
 
     <p class="mt-4 text-xs text-slate-500">
-      Klik baris konsumen untuk membuka detail beserta riwayat interaksinya. Pemesanan hanya dapat dibuat untuk calon konsumen berstatus Hot. Data konsumen ditambah pada menu Database Konsumen; daftar Konsumen terisi otomatis begitu pembayaran pemesanan seorang calon konsumen disetujui super admin. Pembatalan dilakukan melalui tombol Batal pada kolom Aksi dan memindahkan konsumen ke kategori Dibatalkan pada penapis Kategori.
+      Klik baris konsumen untuk membuka detail beserta riwayat interaksinya. Pemesanan hanya dapat dibuat untuk calon konsumen berstatus Hot. Data konsumen ditambah pada menu Database Konsumen; daftar Konsumen terisi otomatis begitu pembayaran pemesanan seorang calon konsumen terverifikasi. Pembatalan dilakukan melalui tombol Batal pada kolom Aksi dan memindahkan konsumen ke kategori Dibatalkan pada penapis Kategori.
     </p>
 @endsection
 
 @push('scripts')
 <script>
-  const ROLE_INTERNAL = ['super_admin', 'admin_sales', 'sales'];
+  const ROLE_INTERNAL = ['super_admin', 'manager', 'sales'];
   const LEAD_STATUS_LIST = [
     { value: 'cold', label: 'Cold' },
     { value: 'warm', label: 'Warm' },
@@ -110,7 +110,7 @@
   function leadPaintTitle() {
     const judul = leadJudul();
     document.getElementById('lead-judul').textContent = judul;
-    document.title = judul + ' · Luminpark';
+    document.title = judul + ' · PT Impian Jaya Bersama';
 
     if (!leadIsSales()) {
         document.getElementById('lead-desc').textContent =

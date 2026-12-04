@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Daftar Unit · Perumahan Lumin Park')
+@section('title', 'Daftar Unit · PT Impian Jaya Bersama · Lumin Park')
 
 @section('content')
 <section class="border-b border-zinc-100 bg-brand-50">

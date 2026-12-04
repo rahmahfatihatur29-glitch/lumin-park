@@ -50,13 +50,13 @@
 
     <p class="mt-4 text-xs text-slate-500">
         Uang muka, angsuran, dan sisa pembayaran dihitung oleh sistem dari harga unit dan skema pembayaran terpilih,
-        kemudian diperbarui otomatis setiap pembayaran diverifikasi super admin.
+        kemudian diperbarui otomatis setiap pembayaran terverifikasi.
     </p>
 @endsection
 
 @push('scripts')
 <script>
-  const ROLE_INTERNAL = ['super_admin', 'admin_sales', 'sales'];
+  const ROLE_INTERNAL = ['super_admin', 'manager', 'sales'];
 
   const DELIVERY_LIST = [
     { value: 'belum proses', label: 'Belum Proses' },

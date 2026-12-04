@@ -9,9 +9,9 @@ use App\Models\User;
  * Pemberitahuan internal untuk alur kerja sales ↔ Super Admin (booking baru,
  * pembayaran menunggu/lewat verifikasi, pembatalan konsumen).
  *
- * Monitoring Manajemen (admin_sales) sengaja tidak ikut menerima siaran ini:
+ * Manajer (sebelumnya admin_sales) sengaja tidak ikut menerima siaran ini:
  * pemberitahuan yang ditujukan ke sales atau ke super admin bukan ranahnya.
- * Admin Sales tetap menerima notifikasi yang memang diarahkan ke akunnya, lewat
+ * Manajer tetap menerima notifikasi yang memang diarahkan ke akunnya, lewat
  * Notification::createForUser().
  */
 trait NotifiesOperationalUsers

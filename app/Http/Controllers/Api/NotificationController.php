@@ -55,9 +55,9 @@ class NotificationController extends Controller
     {
         $query = Notification::where('user_id', $request->user()->id);
 
-        // Revisi 29 melepas Admin Sales dari siaran booking & pembayaran, tetapi baris yang tercetak
-        // sebelum pelepasan itu masih tersimpan, jadi jenis tersebut disaring pada saat pembacaan.
-        if ($request->user()->role === User::ROLE_ADMIN_SALES) {
+        // Revisi 29 melepas Manajer (sebelumnya Admin Sales) dari siaran booking & pembayaran,
+        // tetapi baris yang tercetak sebelum pelepasan itu masih tersimpan, jadi disaring saat dibaca.
+        if ($request->user()->role === User::ROLE_MANAGER) {
             $query->whereNotIn('type', ['booking', 'payment']);
         }
 

@@ -71,7 +71,7 @@ class AuthController extends Controller
         if ($user->status !== User::STATUS_AKTIF) {
             return response()->json([
                 'success' => false,
-                'message' => 'Akun Anda dinonaktifkan. Hubungi Super Admin atau Monitoring Manajemen.',
+                'message' => 'Akun Anda dinonaktifkan. Hubungi Super Admin.',
             ], 403);
         }
 
@@ -210,7 +210,7 @@ class AuthController extends Controller
             'email' => 'required|email',
         ]);
 
-        $pesanUmum = 'Jika email tersebut terdaftar pada akun internal Luminpark, tautan verifikasi sudah dikirim ke kotak masuk Anda.';
+        $pesanUmum = 'Jika email tersebut terdaftar pada akun internal PT Impian Jaya Bersama (Lumin Park), tautan verifikasi sudah dikirim ke kotak masuk Anda.';
 
         $user = User::where('email', $request->email)->first();
 

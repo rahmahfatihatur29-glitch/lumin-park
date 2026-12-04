@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Atur Ulang Kata Sandi &middot; Luminpark</title>
+    <title>Atur Ulang Kata Sandi &middot; PT Impian Jaya Bersama</title>
     <link rel="icon" type="image/svg+xml" href="/images/logo-mark.svg">
     <!-- Memuat Google Font Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,7 @@
                 <input id="email" name="email" type="email" autocomplete="email" required
                        class="w-full rounded-xl border border-zinc-300/80 bg-white/70 px-3 py-2.5 text-xs font-normal text-zinc-900 outline-none transition-all duration-200 focus:border-zinc-900 focus:bg-white focus:ring-2 focus:ring-zinc-900/10"
                        placeholder="email akun Anda">
-                <span class="mt-1 block text-[10px] font-medium text-zinc-600">hanya akun super admin, admin sales, dan sales</span>
+                <span class="mt-1 block text-[10px] font-medium text-zinc-600">hanya akun super admin, manajer, dan sales</span>
             </div>
 
             <button id="send-btn" type="submit"
@@ -129,7 +129,7 @@
         </form>
 
         <div class="mt-5 border-t border-zinc-300/60 pt-3.5 text-center">
-            <p class="text-[11px] font-medium text-zinc-600">&copy; {{ date('Y') }} Perumahan Luminpark</p>
+            <p class="text-[11px] font-medium text-zinc-600">&copy; {{ date('Y') }} PT Impian Jaya Bersama &middot; Lumin Park</p>
         </div>
     </main>
 </div>

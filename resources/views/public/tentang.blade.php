@@ -1,12 +1,13 @@
 @extends('layouts.public')
 
-@section('title', 'Tentang Kami · Perumahan Lumin Park')
+@section('title', 'Tentang Kami · PT Impian Jaya Bersama · Lumin Park')
 
 @section('content')
 <section class="bg-brand-900 text-white">
     <div class="mx-auto max-w-6xl px-4 py-16">
         <p class="text-sm font-semibold uppercase tracking-widest text-brand-100/80">Tentang Kami</p>
-        <h1 class="mt-3 text-4xl font-bold leading-tight"><span data-setting="estate_name">Perumahan Lumin Park</span></h1>
+        <h1 class="mt-3 text-4xl font-bold leading-tight"><span data-setting="estate_name">PT Impian Jaya Bersama</span></h1>
+        <p class="mt-1 text-base font-medium text-brand-100/90">Lumin Park</p>
     </div>
 </section>
 

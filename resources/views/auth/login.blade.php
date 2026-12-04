@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk &middot; Luminpark</title>
+    <title>Masuk &middot; PT Impian Jaya Bersama</title>
     <link rel="icon" type="image/svg+xml" href="/images/logo-mark.svg">
     <!-- Memuat Google Font Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
         
         <div class="space-y-1 text-center">
             <h2 class="text-xl font-bold tracking-tight text-zinc-900">Masuk ke Sistem</h2>
-            <p class="text-[11px] font-normal leading-relaxed text-zinc-700">Khusus Super Admin, Monitoring Manajemen, dan Sales. Konsumen cukup memakai halaman publik.</p>
+            <p class="text-[11px] font-normal leading-relaxed text-zinc-700">Khusus Super Admin, Manajer, dan Sales. Konsumen cukup memakai halaman publik.</p>
         </div>
 
         <form id="login-form" class="mt-5 space-y-3.5" novalidate>
@@ -87,8 +87,9 @@
             <p id="google-note" class="mt-1.5 text-center text-[10px] font-medium text-zinc-600">Akun Google harus memakai email yang sama dengan akun staf internal Anda.</p>
         </div>
 
-        <div class="mt-5 border-t border-zinc-300/60 pt-3.5 text-center">
-            <p class="text-[11px] font-medium text-zinc-600">&copy; {{ date('Y') }} Perumahan Luminpark</p>
+        <div class="mt-5 border-t border-zinc-300/60 pt-3.5 text-center space-y-1.5">
+            <a href="/" class="inline-block text-[11px] font-semibold text-zinc-700 hover:text-zinc-900 hover:underline">&larr; Kembali ke Halaman Publik</a>
+            <p class="text-[11px] font-medium text-zinc-600">&copy; {{ date('Y') }} PT Impian Jaya Bersama &middot; Lumin Park</p>
         </div>
     </main>
 </div>
@@ -102,8 +103,8 @@
         'pertukaran-gagal': 'Kode Google tidak dapat ditukarkan. Silakan coba lagi.',
         'server-google-tidak-terjangkau': 'Layanan Google tidak dapat dihubungi. Periksa koneksi internet Anda.',
         'email-belum-diverifikasi': 'Email akun Google Anda belum terverifikasi sehingga tidak dapat dipakai masuk.',
-        'bukan-akun-internal': 'Email Google itu tidak terdaftar sebagai akun staf internal. Hubungi Super Admin atau Monitoring Manajemen.',
-        'akun-nonaktif': 'Akun Anda dinonaktifkan. Hubungi Super Admin atau Monitoring Manajemen.',
+        'bukan-akun-internal': 'Email Google itu tidak terdaftar sebagai akun staf internal. Hubungi Super Admin.',
+        'akun-nonaktif': 'Akun Anda dinonaktifkan. Hubungi Super Admin.',
         'google-sudah-tertaut': 'Akun internal ini sudah tertaut dengan akun Google lain.',
     };
 

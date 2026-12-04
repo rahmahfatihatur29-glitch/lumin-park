@@ -1,12 +1,12 @@
 @extends('layouts.public')
 
-@section('title', 'Skema Pembayaran · Perumahan Lumin Park')
+@section('title', 'Skema Pembayaran · PT Impian Jaya Bersama · Lumin Park')
 
 @section('content')
 <section class="border-b border-zinc-100 bg-brand-50">
     <div class="mx-auto max-w-6xl px-4 py-12">
         <h1 class="text-3xl font-bold tracking-tight text-brand-900">Skema Pembayaran</h1>
-        <p class="mt-2 max-w-2xl text-sm text-brand-900/70">Beberapa metode pembiayaan resmi yang tersedia di Perumahan Lumin Park. Pilih yang paling sesuai dengan rencana Anda.</p>
+        <p class="mt-2 max-w-2xl text-sm text-brand-900/70">Beberapa metode pembiayaan resmi yang tersedia di PT Impian Jaya Bersama (Lumin Park). Pilih yang paling sesuai dengan rencana Anda.</p>
     </div>
 </section>
 

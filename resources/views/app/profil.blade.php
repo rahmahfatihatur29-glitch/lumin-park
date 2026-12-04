@@ -298,7 +298,7 @@
     if (profile) changePassword();
   });
 
-  LP.guard(['super_admin', 'admin_sales', 'sales'], async () => {
+  LP.guard(['super_admin', 'manager', 'sales'], async () => {
     LP.loading('pf-identity', 'Memuat profil...');
     googleNote();
     try {
